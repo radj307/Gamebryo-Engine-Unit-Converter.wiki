@@ -36,15 +36,28 @@ Most of this information is transferable to any other CLI program, with some exc
   Example: `ckconv -nq` is the same as `ckconv --no-color --quiet`  
   _Note: The argument parser is smart enough to differentiate between negative numbers and flags._
 
-### Argument Parsing Steps
-Arguments are parsed in-order before they are used in the program.  
-The steps below are repeated for each argument.  
+### Program Execution Order
+1. [Argument Parsing](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki/Home/_edit#step-1-argument-parsing)
+2. Option Handling
+3. Config Parsing & Handling
+4. Convert Input from Parameters
+5. Convert Input from STDIN
 
-1. Check the number of prefixed dashes `-` & assign the argument a type.
+#### Step 1: Argument Parsing
+  Arguments are parsed in-order before they are used in the program.  
+  The steps below are repeated for each argument.  
 
-2. If an equals sign appears in the argument, move the characters that appear after it _(Excluding quotation marks)_ into the next argument's "position" in the list.  
-_Note: This is just a layman's explanation of how captures are handled, the input array is not actually reordered._
+  1. Check the number of prefixed dashes `-` & assign the argument a type.
+  2. If an equals sign appears in the argument, move the characters that appear after it _(Excluding quotation marks)_ into the next argument's "position" in the list.  
+  _Note: This is just a layman's explanation of how captures are handled, the input array is not actually reordered._
+  3. Check if the argument appears on the hardcoded "capture whitelist"; If it does, capture the next argument in the list if any of the following are true:
+    - The next argument was appended to this option with an `=` sign.
+    - The next argument is a Parameter
 
-3. Check if the argument appears on the hardcoded "capture whitelist"; If it does, capture the next argument in the list if any of the following are true:
-  - The next argument was appended to this option with an `=` sign.
-  - The next argument is a Parameter
+
+
+#### Config Parsing
+  
+
+#### Unit Conversion Process
+  Once all of the arguments have been 
