@@ -37,7 +37,7 @@ Most of this information is transferable to any other CLI program, with some exc
   _Note: The argument parser is smart enough to differentiate between negative numbers and flags._
 
 ### Program Execution Order
-1. [Argument Parsing](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki/Home/_edit#step-1-argument-parsing)
+1. [Argument Parsing](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-1-argument-parsing)
 2. Option Handling
 3. Config Parsing & Handling
 4. Convert Input from Parameters
