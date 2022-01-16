@@ -39,8 +39,8 @@ Most of this information is transferable to any other CLI program, with some exc
 
 ### Program Execution Order
 1. [Argument Parsing](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-1--argument-parsing)
-2. [Option Handling](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-2--option-handling)
-3. [Config Parsing & Handling](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-3--config-parsing--handling)
+2. [Config Parsing & Handling](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-2--config-parsing--handling)
+3. [Option Handling](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-3--option-handling)
 4. [Unit Conversion from Parameters](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-3--config-parsing--handling)
 5. [Unit Conversion from STDIN](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-5--unit-conversion-from-stdin)
 
@@ -55,7 +55,11 @@ Most of this information is transferable to any other CLI program, with some exc
     - The next argument was appended to this option with an `=` sign.
     - The next argument is a Parameter
 
-#### Step 2:  Option Handling
+#### Step 2:  Config Parsing & Handling
+  Next, the program checks if the INI config was found. The INI must have the same filename as the executable, with a `.ini` extension, and must be located in the same directory as the executable.  
+  _Example: `ckconv.exe` looks for `ckconv.ini` in the same directory._  
+
+#### Step 3:  Option Handling
   Next, the argument list is checked for the following options:  
   - `-h` \| `--help`  
   - `-v` \| `--version`  
@@ -63,10 +67,6 @@ Most of this information is transferable to any other CLI program, with some exc
   Otherwise, the program checks for other recognized options, such as `--standard`, `--precision`, etc.  
   The order in which these options are handled is not listed here, as it may change between versions.  
   Finally, the program checks for the `--reset-ini` _(or `--ini-reset`)_ option, and if found, the current settings are written to the INI config file.  
-
-#### Step 3:  Config Parsing & Handling
-  Next, the program checks if the INI config was found. The INI must have the same filename as the executable, with a `.ini` extension, and must be located in the same directory as the executable.  
-  _Example: `ckconv.exe` looks for `ckconv.ini` in the same directory._  
 
 #### Step 4:  Unit Conversion from Parameters
   Exactly 3 arguments are required for each conversion operation, which allows multiple operations to be processed using context.  
