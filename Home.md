@@ -1,4 +1,5 @@
 # Bethesda Engine Unit Converter Wiki
+This information is current as of 5.0.0
 
 ## Why this exists
 While making [Another Archery Tweak](https://www.nexusmods.com/skyrimspecialedition/mods/41018) I noticed the lack of any utilities to convert between real-life units & the game engine's "Units", and decided to do something about it.  
@@ -43,7 +44,7 @@ Most of this information is transferable to any other CLI program, with some exc
 4. Convert Input from Parameters
 5. Convert Input from STDIN
 
-#### Step 1: Argument Parsing
+#### Step 1:  Argument Parsing
   Arguments are parsed in-order before they are used in the program.  
   The steps below are repeated for each argument.  
 
@@ -54,10 +55,24 @@ Most of this information is transferable to any other CLI program, with some exc
     - The next argument was appended to this option with an `=` sign.
     - The next argument is a Parameter
 
+#### Step 2:  Option Handling
+  Next, the argument list is checked for the following options:  
+  - `-h` \| `--help`  
+  - `-v` \| `--version`  
+  If one of the above options is detected, either the inline help display and/or the current version number will be displayed, then the program will exit.
+  Otherwise, the program checks for other recognized options, such as `--standard`, `--precision`, etc.  
+  The order in which these options are handled is not listed here, as it may change between versions.  
+  Finally, the program checks for the `--reset-ini` _(or `--ini-reset`)_ option, and if found, the current settings are written to the INI config file.  
 
+#### Step 3:  Config Parsing & Handling
+  Next, the program checks if the INI config was found. The INI must have the same filename as the executable, with a `.ini` extension, and must be located in the same directory as the executable.  
+  _Example: `ckconv.exe` looks for `ckconv.ini` in the same directory._  
 
-#### Config Parsing
+#### Step 4:  Unit Conversion from Parameters
   
 
-#### Unit Conversion Process
-  Once all of the arguments have been 
+#### Step 5:  Unit Conversion from STDIN
+  This only occurs when there is piped input available in the STDIN stream.   
+  This includes using the vertical bar operator `|` with something like `cat`.  
+  Example: `cat myFile | ckconv`
+  
