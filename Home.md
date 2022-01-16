@@ -38,11 +38,11 @@ Most of this information is transferable to any other CLI program, with some exc
   _Note: The argument parser is smart enough to differentiate between negative numbers and flags._
 
 ### Program Execution Order
-1. [Argument Parsing](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-1-argument-parsing)
-2. Option Handling
-3. Config Parsing & Handling
-4. Convert Input from Parameters
-5. Convert Input from STDIN
+1. [Argument Parsing](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-1--argument-parsing)
+2. [Option Handling](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-2--option-handling)
+3. [Config Parsing & Handling](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-3--config-parsing--handling)
+4. [Unit Conversion from Parameters](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-3--config-parsing--handling)
+5. [Unit Conversion from STDIN](https://github.com/radj307/Gamebryo-Engine-Unit-Converter/wiki#step-5--unit-conversion-from-stdin)
 
 #### Step 1:  Argument Parsing
   Arguments are parsed in-order before they are used in the program.  
