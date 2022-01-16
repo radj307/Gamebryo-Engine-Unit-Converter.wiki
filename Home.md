@@ -69,7 +69,10 @@ Most of this information is transferable to any other CLI program, with some exc
   _Example: `ckconv.exe` looks for `ckconv.ini` in the same directory._  
 
 #### Step 4:  Unit Conversion from Parameters
-  
+  Exactly 3 arguments are required for each conversion operation, which allows multiple operations to be processed using context.  
+  Arguments may appear in 1 of 2 orders:
+  - `<INPUT_UNIT>` `<INPUT_VALUE>` `<OUTPUT_UNIT>`
+  - `<INPUT_VALUE>` `<INPUT_UNIT>` `<OUTPUT_UNIT>`
 
 #### Step 5:  Unit Conversion from STDIN
   This only occurs when there is piped input available in the STDIN stream, and the syntax is identical to Step 4, newlines are ignored.  
