@@ -72,7 +72,7 @@ Most of this information is transferable to any other CLI program, with some exc
   
 
 #### Step 5:  Unit Conversion from STDIN
-  This only occurs when there is piped input available in the STDIN stream.   
+  This only occurs when there is piped input available in the STDIN stream, and the syntax is identical to Step 4, newlines are ignored.  
   This includes using the vertical bar operator `|` with something like `cat`.  
   Example: `cat myFile | ckconv`
   
